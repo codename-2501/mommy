@@ -467,7 +467,7 @@
     text:[{k:'text',t:'ta',label:'본문'},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'left'},{k:'size',t:'sel',label:'크기',opts:G_TSIZE,def:'100',norm:normTSize},{k:'lh',t:'sel',label:'행간',opts:G_LH,def:'',delEmpty:true},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
     thanks:[{k:'text',t:'ta',label:'맺음말'},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'left'},{k:'size',t:'sel',label:'크기',opts:G_TSIZE,def:'100',norm:normTSize},{k:'lh',t:'sel',label:'행간',opts:G_LH,def:'',delEmpty:true},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
     image:[{k:'src',t:'img',label:'이미지'},{k:'caption',t:'in',label:'설명 (선택)'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:100,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'center'},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
-    video:[{k:'videoId',t:'in',label:'유튜브 URL 또는 영상 ID'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:100,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'center'},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
+    video:[{k:'videoId',t:'in',label:'영상 주소 (유튜브·Vimeo·mp4 링크)'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:100,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'center'},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
     list:[{k:'label',t:'in',label:'그룹명 (예: 초대 개인전)'},{k:'labelEn',t:'in',label:'그룹명 영문 (선택)'},{k:'items',t:'items',label:'항목'},{k:'align',t:'sel',label:'정렬',opts:G_ALIGN3,def:'left'},{k:'sizeLabel',t:'sel',label:'그룹명 크기',opts:G_LSIZE,def:'md'},{k:'sizeText',t:'sel',label:'항목 크기',opts:G_LSIZE,def:'md'},{k:'sizeNote',t:'sel',label:'연월·장소 크기',opts:G_LSIZE,def:'md'},{k:'gap',t:'sel',label:'아래 간격',opts:G_GAP,def:'md'}],
   };
   const ABLABEL={title:'제목',text:'본문',thanks:'감사',image:'이미지',video:'영상',list:'리스트'};
@@ -550,7 +550,7 @@
   /* ---- 상세 본문(media) 인컨텍스트 편집 ---- */
   const MEDIA_FIELDS={
     image:[{k:'src',t:'img',label:'이미지'},{k:'caption',t:'in',label:'설명 (선택)'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:50,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGNM,def:'center'},{k:'pos',t:'sel',label:'위치',opts:G_POS,norm:normPos,delEmpty:true}],
-    video:[{k:'videoId',t:'in',label:'유튜브 URL 또는 영상 ID'},{k:'caption',t:'in',label:'설명 (선택)'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:100,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGNM,def:'center'},{k:'pos',t:'sel',label:'위치',opts:G_POS,norm:normPos,delEmpty:true}],
+    video:[{k:'videoId',t:'in',label:'영상 주소 (유튜브·Vimeo·mp4 링크)'},{k:'caption',t:'in',label:'설명 (선택)'},{k:'size',t:'sel',label:'크기',opts:G_PCT,def:100,num:true,norm:normPct},{k:'align',t:'sel',label:'정렬',opts:G_ALIGNM,def:'center'},{k:'pos',t:'sel',label:'위치',opts:G_POS,norm:normPos,delEmpty:true}],
     text:[{k:'text',t:'ta',label:'설명 텍스트'},{k:'pos',t:'sel',label:'위치',opts:G_POS,norm:normPos,delEmpty:true}],
   };
   const MLABEL={image:'이미지',video:'영상',text:'설명'};

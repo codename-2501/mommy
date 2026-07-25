@@ -16,10 +16,11 @@ function el(tag, cls, text) {
   return n;
 }
 
-/* YouTube facade — show the video thumbnail with a clean play button; the real player
-   (with its YouTube chrome) only loads once you tap play. Lighter and far less cluttered
-   than embedding the full default UI up front. */
+/* Video embedding. A video block's value can be a YouTube link/id, a Vimeo link, a direct
+   file URL (mp4/webm/…), or any other embeddable URL — detected here. */
 function ytFacade(box, id) {
+  /* YouTube facade — thumbnail + clean play button; the real (YouTube-chromed) player loads
+     only on tap. Tidier and lighter than embedding the full default UI up front. */
   box.classList.add('yt-facade');
   const img = el('img', 'yt-thumb');
   img.loading = 'lazy'; img.alt = '';
@@ -35,6 +36,30 @@ function ytFacade(box, id) {
     box.classList.remove('yt-facade'); box.textContent = ''; box.appendChild(ifr);
   });
   box.appendChild(img); box.appendChild(btn);
+}
+function fileVideo(box, url) {
+  const v = document.createElement('video');
+  v.src = url; v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+  v.setAttribute('playsinline', ''); v.setAttribute('controlslist', 'nodownload');
+  box.appendChild(v);
+}
+function frameEmbed(box, src, allow) {
+  const ifr = document.createElement('iframe');
+  ifr.src = src; ifr.loading = 'lazy'; ifr.allowFullscreen = true;
+  if (allow) ifr.allow = allow;
+  box.appendChild(ifr);
+}
+function videoEmbed(box, raw) {
+  raw = String(raw || '').trim();
+  if (!raw) return false;
+  if (/\.(mp4|webm|ogg|ogv|mov|m4v)(\?|#|$)/i.test(raw)) { fileVideo(box, raw); return true; }   // 파일 직접 URL
+  const yt = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+  if (yt) { ytFacade(box, yt[1]); return true; }
+  const vm = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) { frameEmbed(box, 'https://player.vimeo.com/video/' + vm[1], 'autoplay; fullscreen; picture-in-picture'); return true; }
+  if (/^[\w-]{6,}$/.test(raw)) { ytFacade(box, raw); return true; }              // 맨 id → 유튜브(하위호환)
+  if (/^https?:\/\//i.test(raw)) { frameEmbed(box, raw, 'autoplay; fullscreen'); return true; }   // 그 외 임베드 시도
+  return false;
 }
 
 function thumb(src, w) {
@@ -111,11 +136,9 @@ function buildBody(s) {
       if (!(pct > 0 && pct <= 100)) pct = defPct;
       const fig = el('figure', 'dt-fig dt-fig--' + (m.align || 'center'));
       if (m.type === 'video' && (m.videoId || m.url)) {
-        const vid = m.videoId || (String(m.url).match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([\w-]{6,})/) || [])[1];
-        if (!vid) continue;
         const fr = el('div', 'dt-video');
         fr.style.maxWidth = pct + '%';
-        ytFacade(fr, vid);
+        if (!videoEmbed(fr, m.videoId || m.url)) continue;
         fig.appendChild(fr);
       } else {
         const src = m.src || m.image;
