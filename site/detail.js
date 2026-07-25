@@ -16,6 +16,27 @@ function el(tag, cls, text) {
   return n;
 }
 
+/* YouTube facade — show the video thumbnail with a clean play button; the real player
+   (with its YouTube chrome) only loads once you tap play. Lighter and far less cluttered
+   than embedding the full default UI up front. */
+function ytFacade(box, id) {
+  box.classList.add('yt-facade');
+  const img = el('img', 'yt-thumb');
+  img.loading = 'lazy'; img.alt = '';
+  img.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+  img.onerror = function () { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; };
+  const btn = el('button', 'yt-play');
+  btn.type = 'button'; btn.setAttribute('aria-label', '재생');
+  btn.addEventListener('click', function () {
+    const ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    ifr.allowFullscreen = true;
+    box.classList.remove('yt-facade'); box.textContent = ''; box.appendChild(ifr);
+  });
+  box.appendChild(img); box.appendChild(btn);
+}
+
 function thumb(src, w) {
   const f = String(src || '').split('/').pop();
   return f ? window.LSEData.asset('/thumbs/' + w + '/' + encodeURIComponent(f)) : '';
@@ -94,11 +115,7 @@ function buildBody(s) {
         if (!vid) continue;
         const fr = el('div', 'dt-video');
         fr.style.maxWidth = pct + '%';
-        const ifr = document.createElement('iframe');
-        ifr.src = 'https://www.youtube.com/embed/' + vid;
-        ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        ifr.allowFullscreen = true;
-        fr.appendChild(ifr);
+        ytFacade(fr, vid);
         fig.appendChild(fr);
       } else {
         const src = m.src || m.image;
