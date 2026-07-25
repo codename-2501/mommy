@@ -14,6 +14,25 @@ function el(tag, cls, text) {
   return n;
 }
 
+/* YouTube facade — thumbnail + clean play button; the real player loads only on tap. */
+function ytFacade(box, id) {
+  box.classList.add('yt-facade');
+  const img = el('img', 'yt-thumb');
+  img.loading = 'lazy'; img.alt = '';
+  img.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+  img.onerror = function () { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; };
+  const btn = el('button', 'yt-play');
+  btn.type = 'button'; btn.setAttribute('aria-label', '재생');
+  btn.addEventListener('click', function () {
+    const ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    ifr.allowFullscreen = true;
+    box.classList.remove('yt-facade'); box.textContent = ''; box.appendChild(ifr);
+  });
+  box.appendChild(img); box.appendChild(btn);
+}
+
 function thumb(src, w) {
   const f = String(src || '').split('/').pop();
   return f ? window.LSEData.asset('/thumbs/' + w + '/' + encodeURIComponent(f)) : '';
@@ -1016,12 +1035,7 @@ function aboutBlock(b) {
     const fig = el('figure', cls);
     if (pct) fig.style.maxWidth = pct + '%';
     const wrap = el('div', 'about__video');
-    const ifr = document.createElement('iframe');
-    ifr.src = 'https://www.youtube.com/embed/' + id;
-    ifr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-    ifr.allowFullscreen = true;
-    ifr.loading = 'lazy';
-    wrap.appendChild(ifr);
+    ytFacade(wrap, id);
     fig.appendChild(wrap);
     if ((b.caption || '').trim()) fig.appendChild(el('figcaption', null, b.caption));
     return fig;
