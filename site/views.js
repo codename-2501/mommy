@@ -14,7 +14,7 @@ function el(tag, cls, text) {
   return n;
 }
 
-/* YouTube facade — thumbnail + clean play button; the real player loads only on tap. */
+/* Video embedding — YouTube link/id, Vimeo link, direct file URL (mp4/…), or other URL. */
 function ytFacade(box, id) {
   box.classList.add('yt-facade');
   const img = el('img', 'yt-thumb');
@@ -31,6 +31,30 @@ function ytFacade(box, id) {
     box.classList.remove('yt-facade'); box.textContent = ''; box.appendChild(ifr);
   });
   box.appendChild(img); box.appendChild(btn);
+}
+function fileVideo(box, url) {
+  const v = document.createElement('video');
+  v.src = url; v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+  v.setAttribute('playsinline', ''); v.setAttribute('controlslist', 'nodownload');
+  box.appendChild(v);
+}
+function frameEmbed(box, src, allow) {
+  const ifr = document.createElement('iframe');
+  ifr.src = src; ifr.loading = 'lazy'; ifr.allowFullscreen = true;
+  if (allow) ifr.allow = allow;
+  box.appendChild(ifr);
+}
+function videoEmbed(box, raw) {
+  raw = String(raw || '').trim();
+  if (!raw) return false;
+  if (/\.(mp4|webm|ogg|ogv|mov|m4v)(\?|#|$)/i.test(raw)) { fileVideo(box, raw); return true; }
+  const yt = raw.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+  if (yt) { ytFacade(box, yt[1]); return true; }
+  const vm = raw.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) { frameEmbed(box, 'https://player.vimeo.com/video/' + vm[1], 'autoplay; fullscreen; picture-in-picture'); return true; }
+  if (/^[\w-]{6,}$/.test(raw)) { ytFacade(box, raw); return true; }
+  if (/^https?:\/\//i.test(raw)) { frameEmbed(box, raw, 'autoplay; fullscreen'); return true; }
+  return false;
 }
 
 function thumb(src, w) {
@@ -1021,12 +1045,11 @@ function aboutBlock(b) {
     return fig;
   }
 
-  /* a youtube block — same %-width + alignment as an image; the embed keeps a 16:9 box */
+  /* a video block — YouTube / Vimeo / direct file / other URL; same %-width + alignment as an
+     image, and the embed keeps a 16:9 box */
   if (b.type === 'video') {
     const raw = String(b.videoId || '').trim();
-    const m = raw.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([\w-]{6,})/);
-    const id = m ? m[1] : (/^[\w-]{6,}$/.test(raw) ? raw : '');
-    if (!id) return null;
+    if (!raw) return null;
     const align = ['left', 'right'].includes(b.align) ? b.align : 'center';
     let cls = 'about__fig about__fade about__fig--' + align;
     let pct = null;
@@ -1035,7 +1058,7 @@ function aboutBlock(b) {
     const fig = el('figure', cls);
     if (pct) fig.style.maxWidth = pct + '%';
     const wrap = el('div', 'about__video');
-    ytFacade(wrap, id);
+    if (!videoEmbed(wrap, raw)) return null;
     fig.appendChild(wrap);
     if ((b.caption || '').trim()) fig.appendChild(el('figcaption', null, b.caption));
     return fig;
