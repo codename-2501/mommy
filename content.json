@@ -90,33 +90,9 @@
    "priceShow": false
   },
   {
-   "id": "s1",
-   "image": "/images/0b77ebf1938e1.jpg",
-   "top": "2",
-   "bottom": "Bloom",
-   "date": "2026-07-01",
-   "title": "치유의 정원",
-   "desc": "고요가 색으로 번지는 어느 계절의 한낮.",
-   "media": [
-    {
-     "type": "image",
-     "src": "/images/0b77ebf1938e1.jpg",
-     "caption": "Silent Harbor",
-     "pos": 0,
-     "size": "full"
-    }
-   ],
-   "category": "Enrich",
-   "size": "53.0 × 45.5 cm (10호)",
-   "ptype": "Acrylic on canvas",
-   "w": "53.0",
-   "h": "45.5",
-   "ho": "10"
-  },
-  {
    "id": "s33",
    "image": "/images/d58c784d25981.png",
-   "top": "3",
+   "top": "2",
    "bottom": "Reflect",
    "date": "2026-08-12",
    "title": "Winter Garden",
@@ -140,7 +116,7 @@
   {
    "id": "s13",
    "image": "/images/6e53b3796caa6.jpg",
-   "top": "4",
+   "top": "3",
    "bottom": "Vivid",
    "date": "2026-07-11",
    "title": "Faded Garden",
@@ -171,7 +147,7 @@
   {
    "id": "n1784179185343_6",
    "image": "/images/photo_2026-07-16_14.16.47.jpeg",
-   "top": "5",
+   "top": "4",
    "bottom": "Vivid",
    "date": "2026-07-09",
    "title": "Deep Echo",
@@ -196,6 +172,30 @@
    "w": "72.7",
    "h": "60.6",
    "ho": "20"
+  },
+  {
+   "id": "s1",
+   "image": "/images/0b77ebf1938e1.jpg",
+   "top": "5",
+   "bottom": "Bloom",
+   "date": "2026-07-01",
+   "title": "치유의 정원",
+   "desc": "고요가 색으로 번지는 어느 계절의 한낮.",
+   "media": [
+    {
+     "type": "image",
+     "src": "/images/0b77ebf1938e1.jpg",
+     "caption": "Silent Harbor",
+     "pos": 0,
+     "size": "full"
+    }
+   ],
+   "category": "Enrich",
+   "size": "53.0 × 45.5 cm (10호)",
+   "ptype": "Acrylic on canvas",
+   "w": "53.0",
+   "h": "45.5",
+   "ho": "10"
   },
   {
    "id": "s6",
@@ -1396,6 +1396,12 @@
     "label": "초대 개인전",
     "items": [
      {
+      "text": "이탈리아 베니스 비엔날레",
+      "date": "2026",
+      "place": "",
+      "textEn": "Venice Art Biennale"
+     },
+     {
       "text": "프랑스 루브르 아트페어",
       "date": "2024.10",
       "place": "루브르박물관",
@@ -1554,6 +1560,18 @@
     "type": "list",
     "label": "前",
     "items": [
+     {
+      "text": "갈렙실버대학 미술심리 치매인지치료 강사",
+      "date": "2026",
+      "place": "갈렙실버대학",
+      "textEn": "Instructor of Art Psychology and Dementia Cognitive Therapy at Caleb Silver College"
+     },
+     {
+      "text": "송파정신장애 지원센터 미술심리강사",
+      "date": "2022~2025",
+      "place": "서울 장애 복지 센터",
+      "textEn": "Art Therapist, Songpa Support Center for People with Mental Disabilities"
+     },
      {
       "text": "반포미술학원 원장역임",
       "date": "2015",
